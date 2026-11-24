@@ -13,6 +13,7 @@ class Config:
     guild_id: int | None = None
     mongodb_uri: str = field(default="mongodb://localhost:27017", repr=False)
     mongodb_database: str = "discord_arcade"
+    match_outbox_path: Path = Path(__file__).parent / "storage" / "pending_matches.sqlite3"
 
 
 def load_config() -> Config:
@@ -37,4 +38,11 @@ def load_config() -> Config:
         raise ValueError("MONGODB_URI must be a MongoDB connection string.")
     if not database or any(c in database for c in '/\\. "$*<>:|?\x00'):
         raise ValueError("MONGODB_DATABASE must be a valid nonempty database name.")
-    return Config(token=token, guild_id=guild_id, mongodb_uri=uri, mongodb_database=database)
+    outbox = os.getenv("MATCH_OUTBOX_PATH", "storage/pending_matches.sqlite3").strip()
+    if not outbox:
+        raise ValueError("MATCH_OUTBOX_PATH must not be empty.")
+    outbox_path = Path(outbox).expanduser()
+    if not outbox_path.is_absolute():
+        outbox_path = Path(__file__).parent / outbox_path
+    return Config(token=token, guild_id=guild_id, mongodb_uri=uri, mongodb_database=database,
+                  match_outbox_path=outbox_path)

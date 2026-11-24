@@ -2,6 +2,7 @@
 
 import asyncio
 import logging
+import sqlite3
 from datetime import datetime, timezone
 from uuid import uuid4
 
@@ -131,7 +132,7 @@ class RecordedGameView(TimedView):
                 player_ids=(self.player1.id, self.player2.id), winner_id=winner_id,
                 completed_at=datetime.now(timezone.utc),
             )
-        except PyMongoError:
+        except (PyMongoError, OSError, sqlite3.Error):
             logging.getLogger(type(self).__module__).exception("Could not save match %s", self.match_id)
             await interaction.followup.send(
                 "Game finished, but saving its result could not be confirmed. Stats may be incomplete.",

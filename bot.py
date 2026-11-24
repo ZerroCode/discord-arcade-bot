@@ -7,6 +7,7 @@ from discord.ext import commands
 
 from config import Config
 from storage.database import MatchStore
+from storage.outbox import MatchOutbox
 
 logger = logging.getLogger(__name__)
 EXTENSIONS = ("games.arcade",)
@@ -18,7 +19,10 @@ class GameBot(commands.Bot):
         intents = discord.Intents.none()
         intents.guilds = True
         super().__init__(command_prefix="!", intents=intents, help_command=None)
-        self.store = MatchStore(config.mongodb_uri, config.mongodb_database)
+        self.store = MatchOutbox(
+            MatchStore(config.mongodb_uri, config.mongodb_database), config.match_outbox_path,
+            destination=config.mongodb_uri + "\n" + config.mongodb_database,
+        )
         self.command_guild = (
             discord.Object(id=config.guild_id) if config.guild_id is not None else None
         )

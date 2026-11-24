@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 
 from pymongo import AsyncMongoClient
 from pymongo.errors import DuplicateKeyError
+from pymongo.write_concern import WriteConcern
 
 
 COMPETITIVE_GAMES = {
@@ -17,7 +18,7 @@ COMPETITIVE_GAMES = {
 class MatchStore:
     def __init__(self, uri: str, database: str):
         self.client = AsyncMongoClient(uri, timeoutMS=5000)
-        self.matches = self.client[database].matches
+        self.matches = self.client[database].get_collection("matches", write_concern=WriteConcern(w="majority"))
 
     async def connect(self) -> None:
         await self.client.admin.command("ping")
@@ -28,11 +29,14 @@ class MatchStore:
     async def close(self) -> None:
         await self.client.close()
 
-    async def record_match(
-        self, *, match_id: str, guild_id: int, game: str,
+    @staticmethod
+    def make_document(
+        *, match_id: str, guild_id: int, game: str,
         player_ids: tuple[int, int], winner_id: int | None,
         completed_at: datetime,
-    ) -> bool:
+    ) -> dict:
+        if not match_id:
+            raise ValueError("A match ID is required.")
         if game not in COMPETITIVE_GAMES:
             raise ValueError("Unknown competitive game.")
         if len(player_ids) != 2 or len(set(player_ids)) != 2 or (winner_id is not None and winner_id not in player_ids):
@@ -46,6 +50,10 @@ class MatchStore:
             "outcome": "draw" if winner_id is None else "win",
             "completed_at": completed_at.astimezone(timezone.utc),
         }
+        return document
+
+    async def record_match(self, **result) -> bool:
+        document = self.make_document(**result)
         try:
             await self.matches.insert_one(document)
         except DuplicateKeyError:
