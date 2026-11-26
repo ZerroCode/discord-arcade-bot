@@ -38,6 +38,10 @@ solo exclusions, and leaderboard ordering and limits. Queue tests cover startup
 outages, restart recovery, interrupted delivery, capped backoff, local disk errors,
 and a real MongoDB commit whose acknowledgement is lost before restart.
 
+Runtime tests also cover logging configuration and real SIGTERM/SIGINT shutdown
+in child processes, including repeated signals and preservation of queued results.
+The signal tests run on POSIX systems and are skipped on Windows.
+
 ## Discord smoke check
 
 With the bot running in a development server, use two accounts to complete each

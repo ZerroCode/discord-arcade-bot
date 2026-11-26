@@ -19,6 +19,9 @@ discord-arcade-bot/
 ├── data/                     # Wordle and Hangman word lists
 ├── docs/                     # Project guides
 ├── storage/                  # Runtime queue files (created as needed, ignored)
+├── Dockerfile               # Container image with bundled word lists
+├── compose.yaml             # Single worker and persistent queue volume
+├── .dockerignore            # Build context allowlist
 ├── pyproject.toml            # Package metadata, dependencies, build settings
 ├── requirements.txt          # Compatibility shortcut for editable installation
 ├── .env.example
@@ -52,7 +55,9 @@ Set `extras={"activity": "1v1"}` or `extras={"activity": "solo"}` on each game�
 
 ## Logging
 
-Logs go to the console and `discord.log`. The file rotates at approximately
-5 MB with two backups; log files and local environment files are ignored by Git.
+Logs go to stdout. `LOG_LEVEL` sets the minimum severity; `LOG_FILE` optionally
+enables rotating file logs (5 MB with two backups). An empty `LOG_FILE` disables
+file logging; if omitted outside Docker, the default is `discord.log`. See
+[deployment](deployment.md#shutdown-and-logging) for hosting settings.
 
 See [Testing](testing.md) for automated checks and the manual Discord smoke check.

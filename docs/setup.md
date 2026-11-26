@@ -43,6 +43,10 @@ Commands sync once on startup in the configured scope. Changing between guild
 and global registration does not remove commands previously registered in the
 other scope; remove obsolete registrations separately if switching scopes.
 
+Set `LOG_LEVEL` to control log verbosity. Leave `LOG_FILE` empty for console-only
+logging, or set a path for rotating file logs. For a server or hosting service,
+follow the [deployment guide](deployment.md).
+
 See [MongoDB and result delivery](database.md) for database and persistent queue configuration.
 
 ## Running in VS Code

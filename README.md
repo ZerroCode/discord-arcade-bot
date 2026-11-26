@@ -22,5 +22,6 @@ Use `/arcade info` in your server to see available games.
 - [Setup and configuration](docs/setup.md) — installation, environment variables, Discord permissions, and VS Code.
 - [Playing and player stats](docs/playing.md) — challenges, game timeouts, stats, and leaderboards.
 - [MongoDB and result delivery](docs/database.md) — database setup, match history, and recovery from outages.
+- [Deployment](docs/deployment.md) — Docker, persistent storage, shutdown, and hosting configuration.
 - [Testing](docs/testing.md) — unit tests, MongoDB integration tests, and the Discord smoke check.
 - [Development guide](docs/development.md) — project layout, adding games, and logging.

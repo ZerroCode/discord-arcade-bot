@@ -1,0 +1,19 @@
+# Only application source, package metadata, and word lists enter the build context.
+**
+!Dockerfile
+!.dockerignore
+!pyproject.toml
+!README.md
+!LICENSE
+!src/
+!src/discord_arcade/
+!src/discord_arcade/**
+!data/
+!data/**
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/.env
+**/.env.*
+**/*.log
+**/*.sqlite3*

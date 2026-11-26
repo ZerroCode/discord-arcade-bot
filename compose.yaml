@@ -1,0 +1,25 @@
+services:
+  bot:
+    build: .
+    image: discord-arcade-bot:local
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      DISCORD_TOKEN: ${DISCORD_TOKEN:?Set DISCORD_TOKEN in .env or the environment}
+      MONGODB_URI: ${MONGODB_URI:?Set MONGODB_URI to a database reachable from the container}
+      MONGODB_DATABASE: ${MONGODB_DATABASE:-discord_arcade}
+      GUILD_ID: ${GUILD_ID:-}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      LOG_FILE: ""
+      MATCH_OUTBOX_PATH: /var/lib/discord-arcade/pending_matches.sqlite3
+    volumes:
+      - match-outbox:/var/lib/discord-arcade
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+volumes:
+  match-outbox:

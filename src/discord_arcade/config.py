@@ -15,6 +15,8 @@ class Config:
     guild_id: int | None = None
     mongodb_uri: str = field(default="mongodb://localhost:27017", repr=False)
     mongodb_database: str = "discord_arcade"
+    log_level: str = "INFO"
+    log_file: Path | None = PROJECT_ROOT / "discord.log"
     match_outbox_path: Path = PROJECT_ROOT / "storage" / "pending_matches.sqlite3"
 
 
@@ -46,5 +48,12 @@ def load_config() -> Config:
     outbox_path = Path(outbox).expanduser()
     if not outbox_path.is_absolute():
         outbox_path = PROJECT_ROOT / outbox_path
+    log_level = os.getenv("LOG_LEVEL", "INFO").strip().upper()
+    if log_level not in {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}:
+        raise ValueError("LOG_LEVEL must be DEBUG, INFO, WARNING, ERROR, or CRITICAL.")
+    raw_log_file = os.getenv("LOG_FILE", "discord.log").strip()
+    log_file = Path(raw_log_file).expanduser() if raw_log_file else None
+    if log_file is not None and not log_file.is_absolute():
+        log_file = PROJECT_ROOT / log_file
     return Config(token=token, guild_id=guild_id, mongodb_uri=uri, mongodb_database=database,
-                  match_outbox_path=outbox_path)
+                  match_outbox_path=outbox_path, log_level=log_level, log_file=log_file)
