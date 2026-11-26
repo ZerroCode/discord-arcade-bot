@@ -10,7 +10,7 @@ from pathlib import Path
 import sqlite3
 
 from pymongo.errors import PyMongoError
-from storage.database import MatchStore
+from discord_arcade.storage.database import MatchStore
 
 logger = logging.getLogger(__name__)
 

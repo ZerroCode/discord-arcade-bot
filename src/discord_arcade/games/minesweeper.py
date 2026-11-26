@@ -4,7 +4,7 @@ import random
 
 import discord
 
-from games.views import GAME_TIMEOUT, TimedView
+from discord_arcade.games.views import GAME_TIMEOUT, TimedView
 
 COMMAND = "/arcade minesweeper"
 # Leave the fifth action row available for the reveal/flag mode control.

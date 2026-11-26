@@ -6,9 +6,9 @@ import re
 
 import discord
 
-from storage.database import MatchStore
+from discord_arcade.storage.database import MatchStore
 
-from games.views import ChallengeView as BaseChallengeView, GAME_TIMEOUT, RecordedGameView
+from discord_arcade.games.views import ChallengeView as BaseChallengeView, GAME_TIMEOUT, RecordedGameView
 
 COMMAND = "/arcade battleship"
 SIZE = 10

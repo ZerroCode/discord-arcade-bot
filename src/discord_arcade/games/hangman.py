@@ -7,11 +7,13 @@ import re
 
 import discord
 
-from games.views import GAME_TIMEOUT, TimedView
+from discord_arcade.paths import PROJECT_ROOT
+
+from discord_arcade.games.views import GAME_TIMEOUT, TimedView
 
 COMMAND = "/arcade hangman"
 MAX_MISTAKES = 6
-WORDLIST_PATH = Path(__file__).resolve().parent.parent / "data" / "hangman" / "wordlist.txt"
+WORDLIST_PATH = PROJECT_ROOT / "data" / "hangman" / "wordlist.txt"
 
 
 def load_words(path: Path = WORDLIST_PATH) -> tuple[str, ...]:

@@ -3,15 +3,15 @@
 import asyncio
 import logging
 from logging.handlers import RotatingFileHandler
-from pathlib import Path
 
-from bot import GameBot
-from config import load_config
+from discord_arcade.bot import GameBot
+from discord_arcade.config import load_config
+from discord_arcade.paths import PROJECT_ROOT
 
 
 def configure_logging() -> None:
     handler = RotatingFileHandler(
-        Path(__file__).parent / "discord.log",
+        PROJECT_ROOT / "discord.log",
         maxBytes=5_000_000,
         backupCount=2,
         encoding="utf-8",

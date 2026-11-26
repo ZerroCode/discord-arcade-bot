@@ -1,7 +1,7 @@
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
-from games import battleship, connect4, rockpaperscissors, tictactoe
+from discord_arcade.games import battleship, connect4, rockpaperscissors, tictactoe
 
 GAMES = {
     'tictactoe': (tictactoe.TicTacToeView, tictactoe.ChallengeView),

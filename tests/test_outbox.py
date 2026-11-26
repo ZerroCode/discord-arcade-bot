@@ -10,8 +10,8 @@ from unittest.mock import AsyncMock, patch
 from uuid import uuid4
 
 from pymongo.errors import AutoReconnect
-from storage.database import MatchStore
-from storage.outbox import MatchOutbox
+from discord_arcade.storage.database import MatchStore
+from discord_arcade.storage.outbox import MatchOutbox
 from tests.helpers import game_view, prepare_finish
 
 
@@ -34,7 +34,7 @@ class OutboxTests(unittest.IsolatedAsyncioTestCase):
         self.path = Path(self.temp.name) / 'queue.sqlite3'
         self.store = SimpleNamespace(connect=AsyncMock(), record_match=AsyncMock(return_value=True), close=AsyncMock())
         # Outage tests intentionally log exceptions; keep test output readable.
-        patcher = patch('storage.outbox.logger')
+        patcher = patch('discord_arcade.storage.outbox.logger')
         self.logger = patcher.start()
         self.addCleanup(patcher.stop)
 
@@ -100,7 +100,7 @@ class OutboxTests(unittest.IsolatedAsyncioTestCase):
             delays.append(delay)
             if len(delays) == 5:
                 raise asyncio.CancelledError
-        with patch('storage.outbox.asyncio.sleep', side_effect=fake_sleep):
+        with patch('discord_arcade.storage.outbox.asyncio.sleep', side_effect=fake_sleep):
             with self.assertRaises(asyncio.CancelledError):
                 await box._run()
         self.assertEqual(delays, [1, 2, 4, 4, 4])
@@ -111,7 +111,7 @@ class OutboxTests(unittest.IsolatedAsyncioTestCase):
         self.addCleanup(view.close)
         finish, event = await prepare_finish('tictactoe', view)
         with patch.object(box, '_enqueue', side_effect=sqlite3.OperationalError('disk full')):
-            with self.assertLogs('games.tictactoe', level='ERROR'):
+            with self.assertLogs('discord_arcade.games.tictactoe', level='ERROR'):
                 await finish()
         event.followup.send.assert_awaited_once()
         self.store.record_match.assert_not_awaited()
@@ -148,7 +148,7 @@ class OutboxMongoTests(unittest.IsolatedAsyncioTestCase):
             try:
                 store.record_match = lost_response
                 await box.connect()
-                with self.assertLogs('storage.outbox', level='ERROR'):
+                with self.assertLogs('discord_arcade.storage.outbox', level='ERROR'):
                     await box.record_match(**result())
                     await asyncio.wait_for(written.wait(), 3)
                     await asyncio.sleep(.02)

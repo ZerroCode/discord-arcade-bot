@@ -5,12 +5,12 @@ import logging
 import discord
 from discord.ext import commands
 
-from config import Config
-from storage.database import MatchStore
-from storage.outbox import MatchOutbox
+from discord_arcade.config import Config
+from discord_arcade.storage.database import MatchStore
+from discord_arcade.storage.outbox import MatchOutbox
 
 logger = logging.getLogger(__name__)
-EXTENSIONS = ("games.arcade",)
+EXTENSIONS = ("discord_arcade.games.arcade",)
 
 
 class GameBot(commands.Bot):

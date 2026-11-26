@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from uuid import uuid4
 
 from pymongo.errors import PyMongoError
-from storage.database import MatchStore
+from discord_arcade.storage.database import MatchStore
 
 import discord
 

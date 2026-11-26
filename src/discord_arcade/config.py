@@ -6,6 +6,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from discord_arcade.paths import PROJECT_ROOT
+
 
 @dataclass(frozen=True)
 class Config:
@@ -13,11 +15,11 @@ class Config:
     guild_id: int | None = None
     mongodb_uri: str = field(default="mongodb://localhost:27017", repr=False)
     mongodb_database: str = "discord_arcade"
-    match_outbox_path: Path = Path(__file__).parent / "storage" / "pending_matches.sqlite3"
+    match_outbox_path: Path = PROJECT_ROOT / "storage" / "pending_matches.sqlite3"
 
 
 def load_config() -> Config:
-    load_dotenv(Path(__file__).parent / ".env", override=False)
+    load_dotenv(PROJECT_ROOT / ".env", override=False)
     token = os.getenv("DISCORD_TOKEN", "").strip()
     if not token:
         raise ValueError("DISCORD_TOKEN is required. Set it in the environment or .env.")
@@ -43,6 +45,6 @@ def load_config() -> Config:
         raise ValueError("MATCH_OUTBOX_PATH must not be empty.")
     outbox_path = Path(outbox).expanduser()
     if not outbox_path.is_absolute():
-        outbox_path = Path(__file__).parent / outbox_path
+        outbox_path = PROJECT_ROOT / outbox_path
     return Config(token=token, guild_id=guild_id, mongodb_uri=uri, mongodb_database=database,
                   match_outbox_path=outbox_path)

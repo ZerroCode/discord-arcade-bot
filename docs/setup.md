@@ -8,12 +8,12 @@ Run these commands from the repository root. Configure `.env` before starting th
 
 ```powershell
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -e .
 Copy-Item .env.example .env
 ```
 
 ```powershell
-.\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe -m discord_arcade
 ```
 
 ## macOS / Linux
@@ -21,12 +21,12 @@ Copy-Item .env.example .env
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -e .
 cp .env.example .env
 ```
 
 ```bash
-python main.py
+python -m discord_arcade
 ```
 
 Edit `.env` and set `DISCORD_TOKEN` to your bot token. Optionally set
@@ -45,15 +45,13 @@ other scope; remove obsolete registrations separately if switching scopes.
 
 See [MongoDB and result delivery](database.md) for database and persistent queue configuration.
 
-## Running in VS Code on Windows
+## Running in VS Code
 
-Open this project folder in VS Code after creating `.venv` with the setup
-commands above. Choose Run and Debug and press F5.
-This configuration always starts `main.py` with the project interpreter.
+Open the repository root, choose **Python: Select Interpreter**, and select the
+project's `.venv` interpreter. In the integrated terminal, activate that environment
+and run `python -m discord_arcade` from the repository root.
 
-If using Code Runner's **Run Code** button, open `main.py` first. The workspace
-settings use `.venv\Scripts\python.exe`, bypassing the Windows Store `python`
-shortcut. `bot.py` defines the bot class; it is not the startup script.
-
-If the Python extension still shows an old interpreter, run **Python: Select
-Interpreter** and choose `.venv\Scripts\python.exe` for this project.
+For debugging, create a Python debug configuration with `"module": "discord_arcade"`
+and `"cwd": "${workspaceFolder}"`. Launch the module so Python can resolve the
+`discord_arcade` package imports. `src/discord_arcade/bot.py` defines the bot
+class; `src/discord_arcade/__main__.py` is the entry point.

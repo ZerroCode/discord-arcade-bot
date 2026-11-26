@@ -55,7 +55,7 @@ class GameRecordingTests(unittest.IsolatedAsyncioTestCase):
                 view, store = self.new_view(name)
                 store.record_match.side_effect = ServerSelectionTimeoutError('offline')
                 finish, event = await prepare_finish(name, view)
-                with self.assertLogs('games.' + name, level='ERROR'):
+                with self.assertLogs('discord_arcade.games.' + name, level='ERROR'):
                     await finish()
                 self.assertTrue(view.closed)
                 event.response.edit_message.assert_awaited_once()

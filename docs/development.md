@@ -6,36 +6,45 @@
 
 ```text
 discord-arcade-bot/
-├── main.py                    # Entry point and logging configuration
-├── bot.py                     # GameBot, extensions, command sync
-├── config.py                  # Environment loading and validation
-├── games/
-│   ├── __init__.py
-│   ├── arcade.py              # Owns /arcade and registers game commands
-│   ├── tictactoe.py
-│   ├── battleship.py
-│   ├── connect4.py
-│   ├── rockpaperscissors.py
-│   ├── wordle.py
-│   ├── hangman.py
-│   ├── minesweeper.py
-│   └── views.py               # Shared challenge and timeout handling
-├── data/
-│   ├── wordle/                # Wordle official word lists and allowed guesses
-│   └── hangman/               # Hangman word lists
-├── storage/
-│   ├── database.py            # Async MongoDB match history and statistics
-│   └── outbox.py              # Durable queue and background result delivery
-├── tests/                    # Game, command, queue, and MongoDB tests
-├── docs/                     # Setup, playing, storage, testing, development
+├── src/
+│   └── discord_arcade/        # Installable application package
+│       ├── __init__.py
+│       ├── __main__.py       # python -m discord_arcade
+│       ├── bot.py            # GameBot, extensions, command sync
+│       ├── config.py         # Environment loading and validation
+│       ├── paths.py          # Repository paths for config, data, and logs
+│       ├── games/            # Game rules, views, and /arcade commands
+│       └── storage/          # MongoDB history and durable result delivery
+├── tests/                    # Regression and MongoDB integration tests
+├── data/                     # Wordle and Hangman word lists
+├── docs/                     # Project guides
+├── storage/                  # Runtime queue files (created as needed, ignored)
+├── pyproject.toml            # Package metadata, dependencies, build settings
+├── requirements.txt          # Compatibility shortcut for editable installation
 ├── .env.example
 ├── .gitignore
-└── requirements.txt
+└── README.md
 ```
+
+Install the repository into your virtual environment with `python -m pip install -e .`,
+then run `python -m discord_arcade`. Imports use the `discord_arcade` package;
+Discord extensions use names such as `discord_arcade.games.arcade`.
+Tests stay in `tests/` and use `python -m unittest discover -s tests -v`.
+
+Dependencies are declared in `pyproject.toml`. `requirements.txt` delegates to
+that editable installation so both setup commands use the same dependency list.
+Reinstall after changing dependencies or package metadata. Python source edits
+are available immediately through the editable install.
+
+This project is run from an editable repository checkout: keep the checkout
+available, including its `data/` directory. The `.env`, word lists, `discord.log`,
+and default `storage/pending_matches.sqlite3` paths resolve from the repository
+root via `src/discord_arcade/paths.py`, regardless of the working directory.
+Standalone wheel deployment with bundled assets is not configured.
 
 ## Adding games
 
-Add new game commands to the `Arcade` cog in `games/arcade.py`, keeping their
+Add new game commands to the `Arcade` cog in `src/discord_arcade/games/arcade.py`, keeping their
 rules and views in their own game modules. If a game grows substantially,
 split that module into a package with `logic.py` and `views.py`.
 Set `extras={"activity": "1v1"}` or `extras={"activity": "solo"}` on each game’s

@@ -8,20 +8,20 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 from pymongo.errors import PyMongoError
-from storage.database import COMPETITIVE_GAMES
+from discord_arcade.storage.database import COMPETITIVE_GAMES
 
 # Import the ChallengeView classes for each game
-from games.tictactoe import ChallengeView as TicTacToeChallengeView
-from games.connect4 import ChallengeView as Connect4ChallengeView
-from games.battleship import ChallengeView as BattleshipChallengeView
-from games.rockpaperscissors import ChallengeView as RockPaperScissorsChallengeView
-from games.views import ChallengeView as BaseChallengeView, TimedView
-from games.wordle import WordleView
-from games.hangman import HangmanView
-from games.minesweeper import MinesweeperView
+from discord_arcade.games.tictactoe import ChallengeView as TicTacToeChallengeView
+from discord_arcade.games.connect4 import ChallengeView as Connect4ChallengeView
+from discord_arcade.games.battleship import ChallengeView as BattleshipChallengeView
+from discord_arcade.games.rockpaperscissors import ChallengeView as RockPaperScissorsChallengeView
+from discord_arcade.games.views import ChallengeView as BaseChallengeView, TimedView
+from discord_arcade.games.wordle import WordleView
+from discord_arcade.games.hangman import HangmanView
+from discord_arcade.games.minesweeper import MinesweeperView
 
 if TYPE_CHECKING:
-    from bot import GameBot
+    from discord_arcade.bot import GameBot
 
 # This cog is the single owner of the /arcade command group. Add new game commands to this cog.
 @app_commands.guild_only()

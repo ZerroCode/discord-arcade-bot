@@ -2,7 +2,7 @@
 
 [Back to project overview](../README.md)
 
-Follow [setup](setup.md), then run from the repository root after installing `requirements.txt`:
+Follow [setup](setup.md), then run from the repository root after installing the project with `python -m pip install -e .`:
 
 ```bash
 python -m unittest discover -s tests -v

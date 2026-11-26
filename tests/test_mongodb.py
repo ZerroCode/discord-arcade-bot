@@ -5,7 +5,7 @@ import unittest
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from storage.database import MatchStore
+from discord_arcade.storage.database import MatchStore
 from tests.helpers import GAMES, game_view, prepare_finish
 
 

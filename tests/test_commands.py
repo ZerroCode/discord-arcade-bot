@@ -3,7 +3,7 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 from pymongo.errors import ServerSelectionTimeoutError
-from games.arcade import Arcade
+from discord_arcade.games.arcade import Arcade
 from tests.helpers import interaction, member
 
 
@@ -44,7 +44,7 @@ class StatsCommandTests(unittest.IsolatedAsyncioTestCase):
             with self.subTest(command=command.name):
                 method.side_effect = ServerSelectionTimeoutError('offline')
                 event = interaction()
-                with self.assertLogs('games.arcade', level='ERROR'):
+                with self.assertLogs('discord_arcade.games.arcade', level='ERROR'):
                     await command.callback(self.cog, event)
                 self.assertIn('unavailable', event.followup.send.call_args.args[0])
 

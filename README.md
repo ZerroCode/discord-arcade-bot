@@ -14,7 +14,7 @@ pending results across outages and restarts.
 ## Getting started
 
 Follow the [setup guide](docs/setup.md), configure [MongoDB](docs/database.md),
-and start the bot with `python main.py` from your activated virtual environment.
+and start the bot with `python -m discord_arcade` from your activated virtual environment.
 Use `/arcade info` in your server to see available games.
 
 ## Documentation

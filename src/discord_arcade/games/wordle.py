@@ -9,11 +9,13 @@ import re
 
 import discord
 
-from games.views import GAME_TIMEOUT, TimedView
+from discord_arcade.paths import PROJECT_ROOT
+
+from discord_arcade.games.views import GAME_TIMEOUT, TimedView
 
 COMMAND = "/arcade wordle"
 MAX_GUESSES = 6
-DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "wordle"
+DATA_DIR = PROJECT_ROOT / "data" / "wordle"
 ABSENT, PRESENT, CORRECT = "⬛", "🟨", "🟩"
 
 
