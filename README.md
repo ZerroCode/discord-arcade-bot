@@ -25,3 +25,7 @@ Use `/arcade info` in your server to see available games.
 - [Deployment](docs/deployment.md) — Docker, persistent storage, shutdown, and hosting configuration.
 - [Testing](docs/testing.md) — unit tests, MongoDB integration tests, and the Discord smoke check.
 - [Development guide](docs/development.md) — project layout, adding games, and logging.
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
